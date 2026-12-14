@@ -5,6 +5,7 @@
 <title>Product — NOIR</title>
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><rect width=%2232%22 height=%2232%22 fill=%22%230b0b0b%22/><text x=%2216%22 y=%2223%22 font-family=%22Georgia%22 font-size=%2218%22 fill=%22white%22 text-anchor=%22middle%22>N</text></svg>">
 <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
@@ -116,8 +117,11 @@
   document.getElementById('addbtn').onclick=()=>{
     if(!size){ hint.style.display='block'; document.querySelectorAll('.size').forEach(x=>x.classList.add('err')); setTimeout(()=>document.querySelectorAll('.size').forEach(x=>x.classList.remove('err')),1200); return; }
     Cart.add(p.id,size,qty); toast(p.name+' ('+size+') added to bag'); openDrawer(); };
-  document.getElementById('wa').href='https://wa.me/923422271226?text='+encodeURIComponent('Assalam o alaikum, I want to order: '+p.name+' ('+p.color+'), size '+ (size||'M')+' — '+fmt(p.price*p.price?1:1));
-  document.getElementById('wa').onclick=()=>{ const t=size||'M'; document.getElementById('wa').href='https://wa.me/923422271226?text='+encodeURIComponent('Assalam o alaikum, I want to order: '+p.name+' ('+p.color+'), size '+t+' x'+qty+' — '+fmt(p.price*qty)); };
+  const setWA=()=>{ document.getElementById('wa').href='https://wa.me/923422271226?text='+encodeURIComponent('Assalam o alaikum, I want to order: '+p.name+' ('+p.color+'), size '+(size||'M')+' x'+qty+' — '+fmt(p.price*qty)); };
+  setWA();
+  document.getElementById('wa').addEventListener('click',setWA);
+  ['qp','qm'].forEach(id=>document.getElementById(id).addEventListener('click',setWA));
+  document.getElementById('sizes').addEventListener('click',setWA);
   document.querySelectorAll('#acc .head').forEach(h=>h.onclick=()=>{ const it=h.parentElement; const was=it.classList.contains('open');
     document.querySelectorAll('#acc .item').forEach(x=>{x.classList.remove('open');x.querySelector('.body').style.maxHeight=0;});
     if(!was){ it.classList.add('open'); it.querySelector('.body').style.maxHeight=it.querySelector('.body').scrollHeight+'px'; } });

@@ -116,6 +116,7 @@ function wire(){
   Cart.paint();
   const io=new IntersectionObserver(es=>es.forEach(x=>{ if(x.isIntersecting){ x.target.classList.add('in'); io.unobserve(x.target);} }),{threshold:.12});
   document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+  setTimeout(()=>document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in')),900);
 }
 
 document.addEventListener('DOMContentLoaded',()=>{ shell(); wire(); });
