@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Contact — NOIR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="announce" id="announce"></div>
+<header><div class="container nav">
+  <a href="index.html" class="logo">NOIR<span>.</span></a>
+  <nav class="nav-links" id="nlinks"></nav>
+  <div class="nav-icons">
+    <button class="icon-btn" id="cartbtn" aria-label="Open bag"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" data-cart-count style="display:none">0</span></button>
+    <button class="icon-btn burger" id="burger" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</div></header>
+<div class="menu-overlay" id="menu"><div class="top"><span class="logo">NOIR.</span><button class="icon-btn" id="mclose" aria-label="Close menu">✕</button></div><nav id="mlink"></nav></div>
+
+<main class="container">
+  <div class="page-head"><span class="kicker">We reply within a working day</span><h1>Contact</h1><p>Order help, sizing, wholesale or press. Fastest is WhatsApp.</p></div>
+  <div class="split" style="margin-bottom:72px">
+    <div class="txt" style="padding:0">
+      <form class="form-wrap" id="cform" novalidate>
+        <div class="field" id="cf-name"><label for="c-name">Name</label><input id="c-name" required></div>
+        <div class="field" id="cf-email"><label for="c-email">Email</label><input id="c-email" type="email" required></div>
+        <div class="field" id="cf-msg"><label for="c-msg">Message</label><textarea id="c-msg" rows="5" required></textarea></div>
+        <button class="btn btn-solid" type="submit">Send message</button>
+        <p class="form-status" id="cstatus"></p>
+      </form>
+    </div>
+    <div class="txt" style="padding:0 0 0 clamp(24px,4vw,64px)">
+      <h2 class="serif" style="font-size:30px;margin-bottom:16px">Other ways in</h2>
+      <p style="color:#d8d7d4">WhatsApp: <a href="https://wa.me/923422271226" target="_blank" rel="noopener" style="text-decoration:underline;text-underline-offset:3px">0342 2227126</a><br>
+      Phone: same number, 11am to 8pm PKT<br>
+      Email: orders@noir.example<br>
+      Studio: Gulberg III, Lahore</p>
+      <p style="color:var(--muted);margin-top:16px;font-size:14px">For order status, keep your NZ order reference handy.</p>
+    </div>
+  </div>
+</main>
+
+<footer><div class="container">
+  <div class="foot-grid">
+    <div class="foot-brand"><div class="logo">NOIR<span>.</span></div><p>Monochrome wardrobe essentials, cut and stitched in Faisalabad. Restraint over noise, fabric over logo.</p></div>
+    <div><h4>Shop</h4><a href="shop.html">All products</a><a href="shop.html?cat=Tees">Tees &amp; stripes</a><a href="shop.html?cat=Hoodies%20%26%20Knits">Hoodies &amp; knits</a><a href="shop.html?cat=Tailoring">Tailoring</a></div>
+    <div><h4>Company</h4><a href="about.html">About NOIR</a><a href="contact.html">Contact</a><a href="about.html#faq">FAQ</a></div>
+    <div><h4>Help</h4><a href="about.html#faq">Shipping &amp; COD</a><a href="about.html#faq">Size guide</a><a href="about.html#faq">Exchanges</a><a href="https://wa.me/923422271226" target="_blank" rel="noopener">WhatsApp order</a></div>
+  </div>
+  <div class="foot-base"><span>© 2026 NOIR. Demo storefront, orders are simulated.</span><span>Lahore, Pakistan</span></div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="dhead"><h3>Your bag</h3><button class="icon-btn" id="dclose" aria-label="Close bag">✕</button></div>
+  <div class="dbody" id="dbody"></div>
+  <div class="dfoot"><div class="row"><span>Subtotal</span><span id="dsub">Rs 0</span></div><div class="row" style="font-size:12px;color:var(--muted)"><span id="dnote"></span></div>
+  <button class="btn btn-solid btn-block" id="gocheckout">Checkout</button><button class="btn btn-ghost btn-block" id="keepshop">Keep shopping</button></div>
+</aside>
+<div class="toast" id="toast"></div>
+<script src="js/store.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{
+  document.getElementById('cform').addEventListener('submit',e=>{e.preventDefault();
+    const st=document.getElementById('cstatus'); let bad=false;
+    [['cf-name','c-name'],['cf-email','c-email'],['cf-msg','c-msg']].forEach(f=>{
+      const el=document.getElementById(f[1]); const ok=el.value.trim()&&(f[1]!=='c-email'||/^\S+@\S+\.\S+$/.test(el.value));
+      document.getElementById(f[0]).classList.toggle('err',!ok); if(!ok)bad=true; });
+    if(bad){ st.textContent='Fill the highlighted fields and try again.'; st.className='form-status bad'; return; }
+    st.textContent='Message sent. We reply within a working day, usually sooner.'; st.className='form-status ok'; e.target.reset(); });
+});</script>
+</body>
+</html>

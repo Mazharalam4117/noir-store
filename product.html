@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Product — NOIR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="announce" id="announce"></div>
+<header><div class="container nav">
+  <a href="index.html" class="logo">NOIR<span>.</span></a>
+  <nav class="nav-links" id="nlinks"></nav>
+  <div class="nav-icons">
+    <button class="icon-btn" id="cartbtn" aria-label="Open bag"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" data-cart-count style="display:none">0</span></button>
+    <button class="icon-btn burger" id="burger" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</div></header>
+<div class="menu-overlay" id="menu"><div class="top"><span class="logo">NOIR.</span><button class="icon-btn" id="mclose" aria-label="Close menu">✕</button></div><nav id="mlink"></nav></div>
+
+<main class="container">
+  <div class="breadcrumb"><a href="index.html">Home</a><span class="sep">/</span><a href="shop.html">Shop</a><span class="sep">/</span><span id="bc-name">Product</span></div>
+  <div class="pdp">
+    <div class="gal">
+      <div class="main"><img id="mainimg" src="" alt=""></div>
+      <div class="thumbs" id="thumbs"></div>
+    </div>
+    <div>
+      <span class="kicker" id="p-cat"></span>
+      <h1 id="p-name"></h1>
+      <div class="price" id="p-price"></div>
+      <div class="stars" id="p-stars"></div>
+      <div class="meta" id="p-color"></div>
+      <div class="lbl"><span>Select size</span><a href="about.html#faq">Size guide</a></div>
+      <div class="sizes" id="sizes"></div>
+      <div class="lbl"><span>Quantity</span></div>
+      <div class="qty"><button id="qm" aria-label="Decrease quantity">−</button><span id="qty">1</span><button id="qp" aria-label="Increase quantity">+</button></div>
+      <div class="buy-row">
+        <button class="btn btn-solid grow" id="addbtn">Add to bag — <span id="addprice"></span></button>
+      </div>
+      <div id="sizehint" class="form-status bad" style="display:none">Choose a size first.</div>
+      <a class="wa-link" id="wa" href="#" target="_blank" rel="noopener">Order on WhatsApp instead ↗</a>
+      <div class="pdp-badges"><div>COD available</div><div>Ships in 48h</div><div>14-day exchange</div></div>
+      <div class="acc" id="acc">
+        <div class="item open"><button class="head">Description <span class="pm">+</span></button><div class="body" style="max-height:220px"><p id="p-desc"></p></div></div>
+        <div class="item"><button class="head">Size &amp; fit <span class="pm">+</span></button><div class="body"><p>Boxy through the chest with a straight hem. Model wears M at 5'11". Between sizes: take the smaller one for a regular fit, the larger for the oversized look. Full chart with measurements is under FAQ.</p></div></div>
+        <div class="item"><button class="head">Shipping &amp; returns <span class="pm">+</span></button><div class="body"><p>Dispatched within 48 hours from Lahore. 2 to 4 days nationwide, Rs 250 flat, free above Rs 5,000. Cash on delivery everywhere TCS delivers. Exchange any unworn piece within 14 days, we cover the pickup.</p></div></div>
+      </div>
+    </div>
+  </div>
+
+  <section class="reviews" id="revsec" style="margin-top:0">
+    <div class="section-head"><h2>Reviews</h2><span class="count" id="revcount"></span></div>
+    <div id="reviews"></div>
+  </section>
+
+  <section class="section" style="padding-top:24px">
+    <div class="section-head"><h2>You may also like</h2><a class="link" href="shop.html">All products</a></div>
+    <div class="grid grid-4" id="related"></div>
+  </section>
+</main>
+
+<footer><div class="container">
+  <div class="foot-grid">
+    <div class="foot-brand"><div class="logo">NOIR<span>.</span></div><p>Monochrome wardrobe essentials, cut and stitched in Faisalabad. Restraint over noise, fabric over logo.</p></div>
+    <div><h4>Shop</h4><a href="shop.html">All products</a><a href="shop.html?cat=Tees">Tees &amp; stripes</a><a href="shop.html?cat=Hoodies%20%26%20Knits">Hoodies &amp; knits</a><a href="shop.html?cat=Tailoring">Tailoring</a></div>
+    <div><h4>Company</h4><a href="about.html">About NOIR</a><a href="contact.html">Contact</a><a href="about.html#faq">FAQ</a></div>
+    <div><h4>Help</h4><a href="about.html#faq">Shipping &amp; COD</a><a href="about.html#faq">Size guide</a><a href="about.html#faq">Exchanges</a><a href="https://wa.me/923422271226" target="_blank" rel="noopener">WhatsApp order</a></div>
+  </div>
+  <div class="foot-base"><span>© 2026 NOIR. Demo storefront, orders are simulated.</span><span>Lahore, Pakistan</span></div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="dhead"><h3>Your bag</h3><button class="icon-btn" id="dclose" aria-label="Close bag">✕</button></div>
+  <div class="dbody" id="dbody"></div>
+  <div class="dfoot"><div class="row"><span>Subtotal</span><span id="dsub">Rs 0</span></div><div class="row" style="font-size:12px;color:var(--muted)"><span id="dnote"></span></div>
+  <button class="btn btn-solid btn-block" id="gocheckout">Checkout</button><button class="btn btn-ghost btn-block" id="keepshop">Keep shopping</button></div>
+</aside>
+<div class="toast" id="toast"></div>
+<script src="js/store.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{
+  const REVIEWS={ 'tee-white':[['★★★★★','Ali Z., Lahore','2026-11-28','Garmi me bhi straight rehta hai, colour kharab nahi hota. Boxy fit is on point.'],['★★★★★','Daniyal S., Karachi','2026-11-19','Third one I have bought. The collar still stands after dozens of washes.'],['★★★★☆','Umar H., Islamabad','2026-10-30','Great fabric. Wish it came in a tall length.']],
+  'tee-navy':[['★★★★★','Bilal A., Faisalabad','2026-11-22','Washed black reads richer than jet black. Fits exactly like the chart.'],['★★★★☆','Saad M., Lahore','2026-11-05','Heavy and breathable at the same time. Sleeves sit right where they should.']],
+  'tee-striped':[['★★★★★','Hassan T., Multan','2026-12-02','Stripe pattern is proper yarn-dyed, no bleeding after washes.'],['★★★★☆','Fahad K., Peshawar','2026-11-14','Classic mariniere look, got three compliments on day one.']],
+  'hoodie-charcoal':[['★★★★★','Sana K., Karachi','2026-12-05','Fabric is genuinely thick, hood holds shape. COD worked first try.'],['★★★★★','Zain R., Lahore','2026-11-26','Oversized without looking sloppy. Wore it to the gym and to dinner.'],['★★★★★','Noor E., Sialkot','2026-11-09','Best hoodie under 4k in Pakistan, no debate.']],
+  'hoodie-jet':[['★★★★★','Owais D., Islamabad','2026-11-30','Metal zip feels solid, pockets are deep. Layers over a tee perfectly.'],['★★★★☆','Mehak A., Lahore','2026-11-17','Runs slightly long in the body, size down if you like it cropped.']],
+  'turtleneck':[['★★★★★','Rida F., Karachi','2026-12-01','Neck folds twice and stays. Perfect under the blazer.'],['★★★★☆','Talha N., Rawalpindi','2026-11-21','Warm without bulk, exactly as described.']],
+  'denim-set':[['★★★★★','Areej B., Lahore','2026-11-27','The wash is beautiful, jacket shoulders sit perfectly. Bought both pieces.'],['★★★★★','Kashif M., Gujranwala','2026-11-08','Feels like a 3x price import. Hardware is tonal, nothing cheap.']],
+  'blazer':[['★★★★★','Bilal A., Islamabad','2026-12-03','Held its shape through a full shoot day. Half the imported price.'],['★★★★★','Junaid S., Karachi','2026-11-15','Half-canvas tailoring at this price should not exist. Lapels sit flat.'],['★★★★☆','Waleed I., Hyderabad','2026-10-26','Slightly boxy for my taste but the quality is undeniable.']]};
+  const id=new URLSearchParams(location.search).get('id');
+  const p=PRODUCTS.find(x=>x.id===id)||PRODUCTS[0];
+  const r=RATING[p.id];
+  document.title=p.name+' — NOIR';
+  document.getElementById('bc-name').textContent=p.name;
+  document.getElementById('p-cat').textContent=p.cat+' · '+p.color;
+  document.getElementById('p-name').textContent=p.name;
+  document.getElementById('p-price').innerHTML=fmt(p.price)+(p.old?' <s style="color:var(--muted);font-size:15px">'+fmt(p.old)+'</s>':'');
+  document.getElementById('addprice').textContent=fmt(p.price);
+  document.getElementById('p-stars').innerHTML=starsHTML(Math.round(r[0]))+' <span>'+r[0]+' · '+r[1]+' reviews</span>';
+  document.getElementById('p-color').textContent='Colour: '+p.color+' · In stock, ships in 48h';
+  document.getElementById('p-desc').textContent=p.desc;
+  const mi=document.getElementById('mainimg');
+  mi.src=p.imgs[0]; mi.alt=p.name+' in '+p.color;
+  document.getElementById('thumbs').innerHTML=p.imgs.map((im,i)=>'<button class="'+(i===0?'on':'')+'" data-i="'+i+'" aria-label="View image '+(i+1)+'"><img src="'+im+'" alt=""></button>').join('');
+  document.getElementById('thumbs').addEventListener('click',e=>{ const b=e.target.closest('[data-i]'); if(!b)return;
+    mi.src=p.imgs[+b.dataset.i]; document.querySelectorAll('#thumbs button').forEach(x=>x.classList.toggle('on',x===b)); });
+  document.getElementById('sizes').innerHTML=SIZES.map(s=>'<button class="size" data-s="'+s+'">'+s+'</button>').join('');
+  let size=null, qty=1;
+  const hint=document.getElementById('sizehint');
+  document.getElementById('sizes').addEventListener('click',e=>{ const b=e.target.closest('.size'); if(!b)return;
+    size=b.dataset.s; hint.style.display='none'; document.querySelectorAll('.size').forEach(x=>x.classList.toggle('on',x===b)); });
+  document.getElementById('qp').onclick=()=>{ qty=Math.min(qty+1,10); document.getElementById('qty').textContent=qty; };
+  document.getElementById('qm').onclick=()=>{ qty=Math.max(qty-1,1); document.getElementById('qty').textContent=qty; };
+  document.getElementById('addbtn').onclick=()=>{
+    if(!size){ hint.style.display='block'; document.querySelectorAll('.size').forEach(x=>x.classList.add('err')); setTimeout(()=>document.querySelectorAll('.size').forEach(x=>x.classList.remove('err')),1200); return; }
+    Cart.add(p.id,size,qty); toast(p.name+' ('+size+') added to bag'); openDrawer(); };
+  document.getElementById('wa').href='https://wa.me/923422271226?text='+encodeURIComponent('Assalam o alaikum, I want to order: '+p.name+' ('+p.color+'), size '+ (size||'M')+' — '+fmt(p.price*p.price?1:1));
+  document.getElementById('wa').onclick=()=>{ const t=size||'M'; document.getElementById('wa').href='https://wa.me/923422271226?text='+encodeURIComponent('Assalam o alaikum, I want to order: '+p.name+' ('+p.color+'), size '+t+' x'+qty+' — '+fmt(p.price*qty)); };
+  document.querySelectorAll('#acc .head').forEach(h=>h.onclick=()=>{ const it=h.parentElement; const was=it.classList.contains('open');
+    document.querySelectorAll('#acc .item').forEach(x=>{x.classList.remove('open');x.querySelector('.body').style.maxHeight=0;});
+    if(!was){ it.classList.add('open'); it.querySelector('.body').style.maxHeight=it.querySelector('.body').scrollHeight+'px'; } });
+  document.getElementById('revcount').textContent=r[1]+' verified reviews';
+  document.getElementById('reviews').innerHTML=REVIEWS[p.id].map(x=>'<div class="review"><div class="top"><span class="who">'+x[1]+'</span><span class="when">'+x[2]+'</span></div><div class="stars">'+x[0]+'</div><p>'+x[3]+'</p></div>').join('');
+  document.getElementById('related').innerHTML=PRODUCTS.filter(x=>x.id!==p.id).slice(0,4).map(cardHTML).join('');
+  document.querySelectorAll('.reveal').forEach(el=>el.classList.add('in'));
+});</script>
+</body>
+</html>

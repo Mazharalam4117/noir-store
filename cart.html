@@ -1,0 +1,126 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Your bag — NOIR</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@500;600&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/styles.css">
+</head>
+<body>
+<div class="announce" id="announce"></div>
+<header><div class="container nav">
+  <a href="index.html" class="logo">NOIR<span>.</span></a>
+  <nav class="nav-links" id="nlinks"></nav>
+  <div class="nav-icons">
+    <button class="icon-btn" id="cartbtn" aria-label="Open bag"><svg width="19" height="19" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M6 8h12l-1 12H7L6 8z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg><span class="cart-count" data-cart-count style="display:none">0</span></button>
+    <button class="icon-btn burger" id="burger" aria-label="Open menu"><svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M3 6h18M3 12h18M3 18h18"/></svg></button>
+  </div>
+</div></header>
+<div class="menu-overlay" id="menu"><div class="top"><span class="logo">NOIR.</span><button class="icon-btn" id="mclose" aria-label="Close menu">✕</button></div><nav id="mlink"></nav></div>
+
+<main class="container">
+  <div class="page-head"><span class="kicker">Checkout</span><h1>Your bag</h1></div>
+  <div id="cartwrap">
+    <div class="cart-layout">
+      <div>
+        <div id="lines"></div>
+        <a class="link" style="font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);border-bottom:1px solid var(--line-strong);padding-bottom:4px" href="shop.html">← Continue shopping</a>
+      </div>
+      <div class="panel">
+        <h3>Order summary</h3>
+        <div class="row"><span>Subtotal</span><span id="sub"></span></div>
+        <div class="row"><span>Shipping</span><span id="ship"></span></div>
+        <div class="row total"><span>Total</span><span id="total"></span></div>
+        <form id="coform" novalidate style="margin-top:20px">
+          <div class="field" id="f-name"><label for="in-name">Full name</label><input id="in-name" autocomplete="name" required></div>
+          <div class="field" id="f-phone"><label for="in-phone">Phone</label><input id="in-phone" inputmode="tel" autocomplete="tel" placeholder="03xx xxxxxxx" required></div>
+          <div class="field" id="f-addr"><label for="in-addr">Delivery address</label><textarea id="in-addr" rows="3" required></textarea></div>
+          <div class="field" id="f-city"><label for="in-city">City</label><input id="in-city" autocomplete="address-level2" required></div>
+          <div class="pay">
+            <label><input type="radio" name="pay" value="cod" checked><span><span class="pt">Cash on delivery</span><br><span class="ps">Pay the courier when your order arrives</span></span></label>
+            <label><input type="radio" name="pay" value="bank"><span><span class="pt">Bank transfer</span><br><span class="ps">We share account details on WhatsApp after checkout</span></span></label>
+          </div>
+          <button class="btn btn-solid btn-block" type="submit" id="placebtn">Place order</button>
+          <p style="font-size:12px;color:var(--muted);margin-top:10px;text-align:center">Demo storefront: the order is simulated and no payment is taken.</p>
+        </form>
+      </div>
+    </div>
+  </div>
+  <div id="orderok" style="display:none" class="ok-box">
+    <span class="kicker">Order received</span>
+    <h2>Shukriya, <span id="okname"></span>.</h2>
+    <p id="okline"></p>
+    <p>Our team will confirm on WhatsApp within an hour during working hours, then your parcel goes out within 48 hours.</p>
+    <p class="ref">Order ref: <b id="okref"></b></p>
+    <div style="margin-top:20px;display:flex;gap:12px;justify-content:center;flex-wrap:wrap"><a class="btn btn-solid" href="index.html">Back to store</a></div>
+  </div>
+</main>
+
+<footer><div class="container">
+  <div class="foot-grid">
+    <div class="foot-brand"><div class="logo">NOIR<span>.</span></div><p>Monochrome wardrobe essentials, cut and stitched in Faisalabad. Restraint over noise, fabric over logo.</p></div>
+    <div><h4>Shop</h4><a href="shop.html">All products</a><a href="shop.html?cat=Tees">Tees &amp; stripes</a><a href="shop.html?cat=Hoodies%20%26%20Knits">Hoodies &amp; knits</a><a href="shop.html?cat=Tailoring">Tailoring</a></div>
+    <div><h4>Company</h4><a href="about.html">About NOIR</a><a href="contact.html">Contact</a><a href="about.html#faq">FAQ</a></div>
+    <div><h4>Help</h4><a href="about.html#faq">Shipping &amp; COD</a><a href="about.html#faq">Size guide</a><a href="about.html#faq">Exchanges</a><a href="https://wa.me/923422271226" target="_blank" rel="noopener">WhatsApp order</a></div>
+  </div>
+  <div class="foot-base"><span>© 2026 NOIR. Demo storefront, orders are simulated.</span><span>Lahore, Pakistan</span></div>
+</div></footer>
+
+<div class="scrim" id="scrim"></div>
+<aside class="drawer" id="drawer" aria-label="Shopping bag">
+  <div class="dhead"><h3>Your bag</h3><button class="icon-btn" id="dclose" aria-label="Close bag">✕</button></div>
+  <div class="dbody" id="dbody"></div>
+  <div class="dfoot"><div class="row"><span>Subtotal</span><span id="dsub">Rs 0</span></div><div class="row" style="font-size:12px;color:var(--muted)"><span id="dnote"></span></div>
+  <button class="btn btn-solid btn-block" id="gocheckout">Checkout</button><button class="btn btn-ghost btn-block" id="keepshop">Keep shopping</button></div>
+</aside>
+<div class="toast" id="toast"></div>
+<script src="js/store.js"></script>
+<script>document.addEventListener('DOMContentLoaded',()=>{
+  function totals(){
+    const s=Cart.subtotal(), ship=s>=FREE_SHIP||s===0?0:250;
+    document.getElementById('sub').textContent=fmt(s);
+    document.getElementById('ship').textContent=ship?fmt(ship):'Free';
+    document.getElementById('total').textContent=fmt(s+ship);
+  }
+  function paint(){
+    const lines=Cart.lines();
+    if(!lines.length){
+      document.getElementById('cartwrap').innerHTML='<div class="cart-empty"><h2>Your bag is empty.</h2><p>Eight pieces are waiting in the drop.</p><a class="btn btn-solid" href="shop.html">Shop the drop</a></div>';
+      totals(); return;
+    }
+    document.getElementById('lines').innerHTML=lines.map(l=>`<div class="cart-line">
+      <div class="img"><a href="product.html?id=${l.p.id}"><img src="${l.p.imgs[0]}" alt=""></a></div>
+      <div><a class="n" href="product.html?id=${l.p.id}">${l.p.name}</a><div class="v">${l.size} · ${l.p.color} · ${fmt(l.p.price)}</div>
+      <div class="cart-qty"><button data-dq="${l.key}" aria-label="Decrease">−</button><span>${l.qty}</span><button data-iq="${l.key}" aria-label="Increase">+</button></div></div>
+      <div class="p">${fmt(l.p.price*l.qty)}<br><button class="rm" data-rm="${l.key}">Remove</button></div></div>`).join('');
+    totals();
+  }
+  paint();
+  const mo=new MutationObserver(paint); mo.observe(document.getElementById('dbody'),{childList:true});
+  document.addEventListener('click',e=>{
+    const iq=e.target.closest('[data-iq]'); if(iq){ const c=Cart.read(); Cart.setQty(iq.dataset.iq,c[iq.dataset.iq].qty+1); return; }
+    const dq=e.target.closest('[data-dq]'); if(dq){ const c=Cart.read(); Cart.setQty(dq.dataset.dq,c[dq.dataset.dq].qty-1); return; }
+    const rm=e.target.closest('[data-rm]'); if(rm){ Cart.remove(rm.dataset.rm); return; }
+  });
+  document.getElementById('coform').addEventListener('submit',e=>{
+    e.preventDefault();
+    const f=['f-name','f-phone','f-addr','f-city']; let bad=false;
+    f.forEach(id=>{ const el=document.getElementById(id).querySelector('input,textarea'); const ok=el.value.trim().length>2; document.getElementById(id).classList.toggle('err',!ok); if(!ok)bad=true; });
+    const ph=document.getElementById('in-phone').value.trim();
+    if(ph && !/^[0-9+\-\s]{10,15}$/.test(ph)){ document.getElementById('f-phone').classList.add('err'); bad=true; }
+    if(bad)return;
+    const name=document.getElementById('in-name').value.trim().split(' ')[0];
+    const ref='NZ-'+Math.floor(10000+Math.random()*90000);
+    const pay=document.querySelector('input[name=pay]:checked').value;
+    Cart.clear(); paint();
+    document.getElementById('cartwrap').style.display='none';
+    document.getElementById('orderok').style.display='block';
+    document.getElementById('okname').textContent=name;
+    document.getElementById('okref').textContent=ref+' · '+(pay==='cod'?'Cash on delivery':'Bank transfer');
+    document.getElementById('okline').textContent='Your order is in. A confirmation would normally land on '+ph+' and in your inbox.';
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});</script>
+</body>
+</html>
